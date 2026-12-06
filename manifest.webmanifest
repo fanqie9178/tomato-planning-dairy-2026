@@ -1,0 +1,16 @@
+{
+  "id": "tomato-planner-2027",
+  "name": "番茄慢生活 · 2027手帐",
+  "short_name": "2027手帐",
+  "description": "粉色莫兰迪风格的全年生活规划手帐",
+  "lang": "zh-CN",
+  "start_url": "./install-2027.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f1ee",
+  "theme_color": "#f8f3f0",
+  "icons": [
+    {"src":"./icons/tomato.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

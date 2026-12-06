@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f3f0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="2027手帐">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/tomato.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/tomato.svg">
+  <title>番茄慢生活 · 2027手帐</title>
+  <style>
+    *{box-sizing:border-box}html,body{height:100%;margin:0;background:#f7f1ee;color:#49413f;font-family:system-ui,-apple-system,"PingFang SC",sans-serif}body{height:100dvh;overflow:hidden}iframe{display:block;width:100%;height:100%;height:100dvh;border:0;background:#f7f1ee}.help{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:2;width:38px;height:38px;border:1px solid #eee5e0;border-radius:50%;background:#fffdfa;color:#9c6868;font-size:17px;box-shadow:0 3px 14px #493b3b18}.shade{position:fixed;inset:0;z-index:5;background:#342b2a66;display:grid;place-items:center;padding:18px}.card{width:min(390px,100%);background:#fffdfa;border-radius:18px;padding:22px;box-shadow:0 20px 70px #493b3b40}.card h1{font-size:18px;margin:0 0 12px}.card p,.card li{font-size:13px;line-height:1.8;color:#766a65}.card ol{padding-left:22px}.close{display:block;margin:15px 0 0 auto;padding:9px 14px;border:0;border-radius:10px;background:#bd777b;color:white}.hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <iframe src="./planner-2027.html" title="番茄慢生活 2027 手帐"></iframe>
+  <button class="help" id="help" aria-label="安装说明">?</button>
+  <div class="shade hidden" id="shade" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <section class="card">
+      <h1 id="helpTitle">把手帐添加到主屏幕</h1>
+      <p><b>iPhone / iPad：</b>请在 Safari 中打开本页面，点“分享”图标，再选择“添加到主屏幕”。</p>
+      <p><b>Android：</b>请使用 Chrome 打开，点浏览器菜单中的“安装应用”或“添加到主屏幕”。</p>
+      <p>首次打开后，手帐页面会缓存到本设备；你的记录保存在本机浏览器。请定期在手帐的“设置与备份”中导出备份。</p>
+      <button class="close" id="close">知道了</button>
+    </section>
+  </div>
+  <script>
+    const shade = document.getElementById('shade');
+    document.getElementById('help').addEventListener('click', () => shade.classList.remove('hidden'));
+    document.getElementById('close').addEventListener('click', () => shade.classList.add('hidden'));
+    shade.addEventListener('click', event => { if (event.target === shade) shade.classList.add('hidden'); });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
