@@ -17,6 +17,7 @@
 - 网页版：[`planner-2027.html`](planner-2027.html)
 - 手机 / iPad 可安装版入口：[`install-2027.html`](install-2027.html)
 - PWA 配置：[`manifest.webmanifest`](manifest.webmanifest)，离线缓存由 `sw.js` 提供。
+- 网址链接：https://fanqie9178.github.io/tomato-planning-dairy-2026/account-2027.html
 
 部署到启用 HTTPS 的网站后，顾客可通过浏览器打开安装版入口并添加到主屏幕。iPhone/iPad 请使用 Safari 的“分享 → 添加到主屏幕”；Android 可在 Chrome 菜单中选择“安装应用”或“添加到主屏幕”。PWA 不需要从 App Store 下载。GitHub Pages 可提供 HTTPS 托管，但需在仓库 Settings → Pages 中启用发布后，才能将公开链接发给顾客。
 
