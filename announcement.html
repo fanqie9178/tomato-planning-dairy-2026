@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f3f0" />
+  <title>重要公告 · 番茄慢生活</title>
+  <style>
+    :root{color-scheme:light;--ink:#49413f;--muted:#897b76;--paper:#fffdfa;--canvas:#f7f1ee;--rose:#bd777b;--rose-pale:#f4e3e1;--line:#eee5e0;--sage:#eaf0e7}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;background:linear-gradient(145deg,#f7f1ee,#f6ebe5 58%,#ecefe8);color:var(--ink);font:15px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center}.card{width:min(680px,100%);padding:clamp(22px,6vw,42px);background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 16px 48px #694e4612}.brand{color:var(--rose);font-size:13px;letter-spacing:.08em}.tomato{font-size:32px;vertical-align:middle}h1{margin:12px 0 6px;font-size:clamp(25px,5vw,34px);line-height:1.35}p{margin:12px 0;color:#685d59}.notice{margin:22px 0;padding:20px;border-radius:16px;background:#fbf1ef;border:1px solid #f0dfdc}.notice strong{color:#a45f64}.steps{padding-left:1.35em}.steps li{margin:8px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}a,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:0;border-radius:11px;text-decoration:none;font:inherit;cursor:pointer}.primary{background:var(--rose);color:white}.secondary{background:#f4e7e4;color:#8f6263}.small{color:var(--muted);font-size:13px}.dismiss{margin-top:14px;color:var(--muted);font-size:13px}button:focus-visible,a:focus-visible{outline:3px solid #bd777b66;outline-offset:3px}[hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main class="card" id="announcement" aria-labelledby="title">
+    <div class="brand"><span class="tomato" aria-hidden="true">🍅</span> 番茄慢生活 · 公告</div>
+    <h1 id="title">请记得备份保存你的手帐数据</h1>
+    <p>给认真生活的你一个小提醒：你的计划、笔记和收藏目前保存在<strong>当前浏览器的本地存储</strong>中。清理浏览器数据、更换设备或浏览器时，数据可能会丢失。</p>
+    <section class="notice" aria-label="备份说明">
+      <strong>🍅 花一分钟，把重要日子好好收起来吧！</strong>
+      <ol class="steps">
+        <li>回到手帐首页，打开侧边栏里的「设置与备份」。</li>
+        <li>点击「导出 JSON 备份」，把文件保存到安全的位置。</li>
+        <li>换设备后，可在「导入备份」中选择之前保存的 JSON 文件。</li>
+      </ol>
+      <p class="small">建议定期备份，并把文件再保存一份到云盘或其他安全位置。备份文件可能包含你的私人记录，请妥善保管。</p>
+    </section>
+    <p>慢慢计划，也别忘了把心意留住呀。🍅 (ง •̀_•́)ง</p>
+    <div class="actions">
+      <a class="primary" href="index.html">返回手帐去备份 🍅</a>
+      <button class="secondary" id="dismiss" type="button">我知道啦</button>
+    </div>
+    <label class="dismiss"><input id="hideAgain" type="checkbox" /> 今天不再提醒我</label>
+  </main>
+  <main class="card" id="thanks" hidden aria-live="polite">
+    <div class="brand"><span class="tomato" aria-hidden="true">🍅</span> 番茄慢生活</div>
+    <h1>收到啦，记得有空备份哦！</h1>
+    <p>愿每一份认真生活的记录，都能被好好珍藏。 (｡•̀ᴗ-)✧</p>
+    <a class="primary" href="index.html">回到我的手帐</a>
+  </main>
+  <script>
+    const notice=document.querySelector('#announcement');
+    const thanks=document.querySelector('#thanks');
+    const dismiss=document.querySelector('#dismiss');
+    const hideAgain=document.querySelector('#hideAgain');
+    try {
+      const hiddenToday=localStorage.getItem('tomato-backup-announcement-dismissed')===new Date().toISOString().slice(0,10);
+      if(hiddenToday){notice.hidden=true;thanks.hidden=false}
+    } catch { /* 若浏览器禁用本地存储，公告仍可正常查看。 */ }
+    dismiss.addEventListener('click',()=>{
+      if(hideAgain.checked){
+        try{localStorage.setItem('tomato-backup-announcement-dismissed',new Date().toISOString().slice(0,10))}catch{}
+      }
+      notice.hidden=true;
+      thanks.hidden=false;
+    });
+  </script>
+</body>
+</html>
