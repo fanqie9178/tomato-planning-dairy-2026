@@ -3,8 +3,8 @@ const APP_FILES = [
   './install-2027.html',
   './planner-2027.html',
   './manifest.webmanifest',
-  './icons/tomato.svg'
-  './icons/license.js'
+  './icons/tomato.svg',
+'./icons/license.js'
 ];
 
 self.addEventListener('install', event => {
