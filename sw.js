@@ -1,9 +1,10 @@
-const CACHE = 'tomato-planner-2027-pwa-v1';
+const CACHE = 'tomato-planner-2027-pwa-v2';
 const APP_FILES = [
   './install-2027.html',
   './planner-2027.html',
   './manifest.webmanifest',
   './icons/tomato.svg'
+  './icons/license.js'
 ];
 
 self.addEventListener('install', event => {
